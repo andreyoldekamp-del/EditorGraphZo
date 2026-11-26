@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GraphZO // V25</title>
+<title>GraphZO // Vers 24 </title>
 <style>
   :root{
     --bg-base:#030712; --bg-panel:#0b0f19; --bg-card:#111827;
@@ -87,7 +87,7 @@
     cursor: move;user-select: none;touch-action: none;
   }
   .popup-imagem {
-    width: 100%;max-height:180px;object-fit: cover;border-radius: 4px;
+    width: 100%;max-height: 180px;object-fit: cover;border-radius: 4px;
     margin-bottom: 10px;border: 1px solid var(--border-neon);display: none;background: var(--bg-base);
     cursor: pointer;
   }
@@ -149,6 +149,8 @@
   }
   .modal-fechar:hover{background:var(--accent-purple);color:#fff}
   .easter-hint{font-size:10px;color:var(--text-muted);text-align:center;margin-top:16px;font-style:italic}
+
+  /* --- MODAL DE VISUALIZAÇÃO DE IMAGEM --- */
   #modalImagem{
     position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:10002;
     display:none;align-items:center;justify-content:center;padding:20px;
@@ -169,6 +171,9 @@
     display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:bold;
   }
   .modal-imagem-fechar:hover{background:var(--accent-cyan);color:var(--bg-base)}
+  /* ----------------------------------------------- */
+
+  /* --- AVATAR DO PERSONAGEM (dois cliques separados) --- */
   .char-avatar-wrap{
     display:flex;flex-direction:column;gap:4px;align-items:center;
   }
@@ -185,6 +190,8 @@
   .char-avatar-box .no-photo{
     font-size:10px;color:var(--text-muted);
   }
+  /* ----------------------------------------------- */
+
   @media(max-width:768px){
     .main-container{flex-direction:column;overflow-y:auto}
     aside.sidebar{width:100%;max-height:190px;border-right:none;border-bottom:1px solid var(--border-neon)}
@@ -201,7 +208,7 @@
 
 <header>
   <div>
-    <h1>SYS_GRAPHZO // <span>NEON V25</span></h1>
+    <h1>SYS_GRAPHZO // <span>NEON Vers 24</span></h1>
     <div id="lastSavedBadge" style="font-size:10px;color:var(--success)">🕒 Pronto para edição</div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -240,6 +247,7 @@
   </label>
 </div>
 
+<!-- ABA 1: EDITOR -->
 <div class="main-container" id="containerEditor">
   <aside class="sidebar">
     <div class="sidebar-header"><span>📑 CAPÍTULOS</span><span id="capCount" style="color:var(--text-muted)">0</span></div>
@@ -250,6 +258,7 @@
   </div>
 </div>
 
+<!-- ABA 2: PERSONAGENS -->
 <div class="main-container" id="painelPersonagens" style="display:none">
   <aside class="sidebar">
     <div class="sidebar-header">
@@ -261,6 +270,7 @@
   <div class="painel-corpo">
     <div class="cartao">
       <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">
+        <!-- AVATAR: clique na imagem amplia, botão 📷 abre explorer -->
         <div class="char-avatar-wrap">
           <div class="char-avatar-box" id="charAvatarBox">
             <img id="charAvatarPreview" src="" alt="" style="display:none">
@@ -282,6 +292,7 @@
   </div>
 </div>
 
+<!-- ABA 3: DICIONÁRIO -->
 <div class="main-container" id="painelDicionario" style="display:none">
   <aside class="sidebar">
     <div class="sidebar-header">
@@ -327,6 +338,7 @@
   </div>
 </div>
 
+<!-- POPUP -->
 <div id="popupDeteccao">
   <div class="popup-header" id="popupHeader">
     <span id="popupBadge" class="badge-tipo">TIPO</span>
@@ -342,6 +354,7 @@
   </div>
 </div>
 
+<!-- MODAL EASTER EGG (ATALHOS) -->
 <div id="modalAtalhos" onclick="if(event.target===this)fecharModalAtalhos()">
   <div class="modal-conteudo">
     <button type="button" class="modal-fechar" onclick="fecharModalAtalhos()">✖</button>
@@ -350,7 +363,7 @@
 
     <div class="atalho-categoria">💾 SALVAMENTO &amp; NUVEM</div>
     <div class="atalho-linha"><span>Salvar tudo na nuvem</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">S</span></span></div>
-    <div class="atalho-linha"><span>Forçar salvamento</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">Shift</span><span class="tecla">F</span></span></div>
+    <div class="atalho-linha"><span>Forçar salvamento (resolve conflitos)</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">Shift</span><span class="tecla">F</span></span></div>
     <div class="atalho-linha"><span>Salvar só o dicionário</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">Shift</span><span class="tecla">S</span></span></div>
     <div class="atalho-linha"><span>Puxar do GitHub</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">P</span></span></div>
     <div class="atalho-linha"><span>Exportar dicionário JSON</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">E</span></span></div>
@@ -375,15 +388,15 @@
     <div class="atalho-linha"><span>Fechar popup / modal</span><span class="atalho-teclas"><span class="tecla">Esc</span></span></div>
     <div class="atalho-linha"><span>Focar busca de termos</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">F</span></span></div>
     <div class="atalho-linha"><span>Mostrar esta tela</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">/</span></span></div>
-    <div class="atalho-linha"><span>Debug do dicionário</span><span class="atalho-teclas"><span class="tecla">Ctrl</span><span class="tecla">Shift</span><span class="tecla">D</span><span class="tecla">ebug</span></span></div>
 
     <div class="atalho-categoria">🥚 EASTER EGGS</div>
-    <div class="atalho-linha"><span>Digite no editor</span><span class="atalho-teclas"><span class="tecla">easteregg</span></span></div>
+    <div class="atalho-linha"><span>Digite no editor</span><span class="atalho-teclas"><span class="tecla">e</span><span class="tecla">a</span><span class="tecla">s</span><span class="tecla">t</span><span class="tecla">e</span><span class="tecla">r</span><span class="tecla">e</span><span class="tecla">g</span><span class="tecla">g</span></span></div>
 
     <div class="easter-hint">"Você encontrou o protocolo. Use-o com sabedoria."</div>
   </div>
 </div>
 
+<!-- MODAL DE VISUALIZAÇÃO DE IMAGEM AMPLIADA -->
 <div id="modalImagem" onclick="if(event.target===this)fecharModalImagem()">
   <div class="modal-imagem-conteudo">
     <button type="button" class="modal-imagem-fechar" onclick="fecharModalImagem()">✖</button>
@@ -399,6 +412,10 @@
 </div>
 
 <script>
+/* ============================================================
+   GraphZO V18
+   ============================================================ */
+
 const REPO_PADRAO = "andreyoldekamp-del/EditorUltimaMemoria";
 const ARQ_HISTORIA = "historia.json";
 const ARQ_DICIONARIO = "dicionario_global.json";
@@ -460,7 +477,7 @@ function normalizarChave(texto){
   return String(texto ?? "")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[\u00A0\u200B]/g, " ")
-    .replace(/[.,!?;:()"'«»“”‘’—–\-]/g, "")
+    .replace(/[.,!?;:()"'«»""''—–\-]/g, "")
     .replace(/\s+/g, " ")
     .trim().toLowerCase();
 }
@@ -481,6 +498,7 @@ function badge(texto, cor){
   el.style.color = cor || "var(--success)";
 }
 
+/* ---------- CACHE LOCAL (IndexedDB) ---------- */
 let dbPromise = null;
 function abrirDB(){
   if (dbPromise) return dbPromise;
@@ -524,6 +542,7 @@ const gravarCacheDicionario = debounce(async ()=>{
   await dbSet("dicionario", { termos: dicionario, atualizadoEm: dicAtualizadoEm });
 }, 900);
 
+/* ---------- ÍNDICES ---------- */
 function reconstruirIndices(){
   indicePersonagens.clear();
   indiceDicionario.clear();
@@ -538,6 +557,7 @@ function reconstruirIndices(){
   $("statusText").textContent = `INDEXADOS: ${indicePersonagens.size} PERS. / ${indiceDicionario.size} TERMOS${dicPendente ? " • DIC. PENDENTE" : ""}`;
 }
 
+/* ---------- TÍTULO DINÂMICO ---------- */
 function extrairTitulo(texto){
   const linhas = String(texto).split("\n");
   const alvo = linhas.slice(0, 8);
@@ -567,6 +587,7 @@ function atualizarTituloCapituloDinamico(){
 const atualizarTituloDeb = debounce(atualizarTituloCapituloDinamico, 200);
 const atualizarContadorDeb = debounce(atualizarContador, 300);
 
+/* ---------- POPUP ARRASTÁVEL ---------- */
 let isDragging = false;
 let dragOffsetX = 0;
 let dragOffsetY = 0;
@@ -607,6 +628,7 @@ document.addEventListener("touchmove", moverArrasto, { passive: false });
 document.addEventListener("mouseup", pararArrasto);
 document.addEventListener("touchend", pararArrasto);
 
+/* ---------- MODAL EASTER EGG ---------- */
 function abrirModalAtalhos(){ $("modalAtalhos").classList.add("ativo"); }
 function fecharModalAtalhos(){ $("modalAtalhos").classList.remove("ativo"); }
 function dispararEasterEgg(){
@@ -615,12 +637,14 @@ function dispararEasterEgg(){
   setTimeout(abrirModalAtalhos, 400);
 }
 
+/* ---------- MODAL DE VISUALIZAÇÃO DE IMAGEM ---------- */
 function abrirModalImagem(src){
   if (!src){
     toast("⚠️ Nenhuma imagem para exibir");
     return;
   }
-  $("modalImagemImg").src = src;
+  const modalImg = $("modalImagemImg");
+  modalImg.src = src;
   $("modalImagem").classList.add("ativo");
 }
 function fecharModalImagem(){
@@ -628,11 +652,15 @@ function fecharModalImagem(){
   $("modalImagemImg").src = "";
 }
 
+/* ---------- EVENTO DE CLIQUE NO AVATAR DO PERSONAGEM ---------- */
+// Este setup acontece no boot — clique na imagem amplia, mas não interfere no botão "📷 Escolher foto"
 function setupAvatarClick(){
   const box = $("charAvatarBox");
   if (!box) return;
   box.addEventListener("click", (e)=>{
+    // Se clicou no botão de escolher foto, não faz nada (o botão já trata)
     if (e.target.closest("button")) return;
+    // Se tem imagem, abre modal
     const img = $("charAvatarPreview");
     if (img && img.style.display !== "none" && img.src){
       abrirModalImagem(img.src);
@@ -640,6 +668,7 @@ function setupAvatarClick(){
   });
 }
 
+/* ---------- EVENTO DE CLIQUE NA IMAGEM DO POPUP ---------- */
 function setupPopupImagemClick(){
   const img = $("popupImagem");
   if (!img) return;
@@ -651,25 +680,7 @@ function setupPopupImagemClick(){
   });
 }
 
-/* ---------- DEBUG DO DICIONÁRIO ---------- */
-function debugDicionario(){
-  console.group("🔍 DEBUG DICIONÁRIO");
-  console.log("Array dicionario:", dicionario.length, "verbetes");
-  console.log("Map indiceDicionario:", indiceDicionario.size, "chaves");
-  console.log("Primeiros 10 verbetes:", dicionario.slice(0, 10).map(t => ({ termo: t.termo, categoria: t.categoria })));
-  console.log("dicAtualizadoEm:", dicAtualizadoEm, new Date(dicAtualizadoEm).toLocaleString());
-  console.log("dicPendente:", dicPendente);
-  
-  // Testa uma busca
-  const teste = "casa";
-  const chave = normalizarChave(teste);
-  console.log(`Teste de busca por "${teste}" (chave: "${chave}"):`);
-  console.log("  Encontrado:", indiceDicionario.has(chave) ? indiceDicionario.get(chave) : "NÃO ENCONTRADO");
-  
-  console.groupEnd();
-  toast(`🔍 Debug: ${dicionario.length} verbetes, ${indiceDicionario.size} indexados. Veja o console (F12).`);
-}
-
+/* ---------- ATALHOS DE TECLADO ---------- */
 document.addEventListener("keydown", (e)=>{
   if (e.key === "Escape"){
     if ($("modalImagem").classList.contains("ativo")){ fecharModalImagem(); e.preventDefault(); return; }
@@ -700,7 +711,7 @@ document.addEventListener("keydown", (e)=>{
     e.preventDefault(); mudarAba("editor"); criarNovoCapitulo(); return;
   }
   if (ctrl && shift && key === "n"){ e.preventDefault(); mudarAba("personagens"); criarNovoPersonagem(); return; }
-  if (ctrl && shift && key === "d"){ e.preventDefault(); debugDicionario(); return; }
+  if (ctrl && shift && key === "d"){ e.preventDefault(); mudarAba("dicionario"); criarNovoTermo(); return; }
   if (ctrl && !shift && key === "f"){
     if (abaAtual === "dicionario"){ e.preventDefault(); $("buscaTermos").focus(); $("buscaTermos").select(); }
     else toast("💡 Vá para a aba Dicionário (Ctrl+3) para usar a busca");
@@ -717,6 +728,7 @@ document.addEventListener("keydown", (e)=>{
   }
 });
 
+/* ---------- BOOT ---------- */
 window.addEventListener("DOMContentLoaded", async ()=>{
   if (!localStorage.getItem("gh_repo")) localStorage.setItem("gh_repo", REPO_PADRAO);
 
@@ -731,6 +743,8 @@ window.addEventListener("DOMContentLoaded", async ()=>{
   });
 
   configurarAutoProximoCapitulo();
+
+  // Setup dos cliques nas imagens
   setupAvatarClick();
   setupPopupImagemClick();
 
@@ -755,20 +769,13 @@ window.addEventListener("DOMContentLoaded", async ()=>{
   renderizarListaCapitulos();
   carregarCapituloNaTela(capituloAtual);
 
-  // LOG DE DEBUG
-  console.log("🔍 BOOT — Estado inicial:");
-  console.log(`  - Personagens: ${projetoLivro.personagens.length}`);
-  console.log(`  - Capítulos: ${Object.keys(projetoLivro.capitulos).length}`);
-  console.log(`  - Dicionário (cache local): ${dicionario.length} verbetes`);
-  console.log(`  - Índice personagens: ${indicePersonagens.size}`);
-  console.log(`  - Índice dicionário: ${indiceDicionario.size}`);
-
   if (localStorage.getItem("gh_token")){
     await sincronizarTudo(true);
     await listarCommitsGitHub(true);
   }
 });
 
+/* ---------- DIGITAÇÃO / POPUP AUTOMÁTICO + EASTER EGG ---------- */
 function aoDigitar(){
   ultimaDigitacao = agora();
   salvarCapituloAtualNaMemoria();
@@ -917,6 +924,7 @@ function popupEditar(){
   else { fecharPopup(); mudarAba("dicionario"); $("buscaTermos").value=""; selecionarTermo(popupAlvo.id); }
 }
 
+/* ---------- ABAS ---------- */
 function mudarAba(aba){
   abaAtual = aba;
   $("containerEditor").style.display   = aba === "editor" ? "flex" : "none";
@@ -932,6 +940,7 @@ function mudarAba(aba){
   } else if (aba === "editor"){ atualizarContador(); }
 }
 
+/* ---------- CAPÍTULOS ---------- */
 function renderizarListaCapitulos(){
   const lista = $("chaptersList");
   lista.innerHTML = "";
@@ -1009,6 +1018,7 @@ function carregarCapituloNaTela(capId){
   gravarCacheProjeto();
 }
 
+/* ---------- AUTO-PULO ---------- */
 function configurarAutoProximoCapitulo(){
   const area = $("editorArea");
   let timer = null;
@@ -1038,6 +1048,7 @@ function configurarAutoProximoCapitulo(){
   }, { passive:true });
 }
 
+/* ---------- PERSONAGENS ---------- */
 function renderizarListaPersonagens(){
   const lista = $("listaPersonagens");
   lista.innerHTML = "";
@@ -1068,6 +1079,8 @@ function selecionarPersonagem(id){
   $("charPapel").value = p.papel || "";
   $("charTags").value = (p.caracteristicas || []).join(", ");
   $("charBiografia").innerHTML = p.biografia_xhtml || "";
+
+  // Atualiza avatar
   const img = $("charAvatarPreview");
   const txt = $("charNoPhotoText");
   const box = $("charAvatarBox");
@@ -1082,6 +1095,7 @@ function selecionarPersonagem(id){
     txt.style.display = "block";
     box.classList.remove("has-image");
   }
+
   renderizarListaPersonagens();
 }
 const refletirPersonagem = debounce(()=>{ reconstruirIndices(); renderizarListaPersonagens(); }, 350);
@@ -1106,6 +1120,7 @@ function deletarPersonagemAtual(){
   else { $("charNome").value=""; $("charPapel").value=""; $("charTags").value=""; $("charBiografia").innerHTML=""; }
 }
 
+/* ---------- DICIONÁRIO ---------- */
 function marcarDicionarioAlterado(){
   dicAtualizadoEm = agora();
   dicPendente = true;
@@ -1187,6 +1202,7 @@ function exportarDicionarioJson(){
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
+/* ---------- IMPORTAÇÃO .TXT ---------- */
 async function importarBaseTxt(event){
   const file = event.target.files[0];
   if (!file) return;
@@ -1279,6 +1295,7 @@ async function importarBaseTxt(event){
   }
 }
 
+/* ---------- GITHUB ---------- */
 function cfg(){
   return {
     repo: localStorage.getItem("gh_repo") || REPO_PADRAO,
@@ -1399,6 +1416,9 @@ async function ghGravar(caminho, objeto, mensagem, shaInicial){
   throw new Error(`Falha após ${MAX_TENTATIVAS} tentativas. Último erro: ${ultimoErro}`);
 }
 
+/**
+ * Grava arquivo binário (base64) no GitHub — usado para imagens
+ */
 async function ghGravarBase64(caminho, base64, mensagem, shaInicial){
   const { repo, token } = cfg();
   const url = `https://api.github.com/repos/${repo}/contents/${caminho}`;
@@ -1525,7 +1545,7 @@ async function forcarSalvamento(){
     await ghGravar(ARQ_HISTORIA, payloadHist, "GraphZO: história (forçado)", remotoHist?.sha);
     histPendente = false;
 
-    if (dicPendente){
+    if (dicPendente || (remotoHist && remotoHist.corrompido)){
       const remotoDic = await ghLer(ARQ_DICIONARIO);
       const payloadDic = {
         atualizadoEm: dicAtualizadoEm || agora(),
@@ -1601,36 +1621,23 @@ async function sincronizarTudo(silencioso = false){
     ]);
     let atualizacoes = 0;
 
-    // PROTEÇÃO: só aceita história remota se tiver capítulos
     if (remotoHist && !remotoHist.corrompido && remotoHist.json){
       const j = remotoHist.json;
       const remotoTempo = j.atualizadoEm || 0;
-      const temCapitulos = j.capitulos && Object.keys(j.capitulos).length > 0;
-      
-      if (remotoTempo > projetoAtualizadoEm && temCapitulos){
+      if (remotoTempo > projetoAtualizadoEm){
         projetoLivro.metadados = j.metadados || projetoLivro.metadados;
-        projetoLivro.capitulos = j.capitulos;
+        projetoLivro.capitulos = j.capitulos || projetoLivro.capitulos;
         projetoLivro.personagens = j.personagens || [];
         projetoAtualizadoEm = remotoTempo;
         atualizacoes++;
-        console.log(`✅ História sincronizada: ${Object.keys(j.capitulos).length} capítulos`);
-      } else if (!temCapitulos){
-        console.warn("⚠️ História remota vazia — mantendo versão local");
       }
     }
-    
-    // PROTEÇÃO: só aceita dicionário remoto se tiver verbetes
     if (remotoDic && !remotoDic.corrompido && remotoDic.json && Array.isArray(remotoDic.json.termos)){
       const remotoTempo = remotoDic.json.atualizadoEm || 0;
-      const temVerbete = remotoDic.json.termos.length > 0;
-      
-      if (remotoTempo > dicAtualizadoEm && temVerbete){
-        console.log(`✅ Dicionário sincronizado: ${remotoDic.json.termos.length} verbetes (remoto) vs ${dicionario.length} (local)`);
+      if (remotoTempo > dicAtualizadoEm){
         dicionario = remotoDic.json.termos;
         dicAtualizadoEm = remotoTempo;
         atualizacoes++;
-      } else if (!temVerbete){
-        console.warn(`⚠️ Dicionário remoto vazio — mantendo ${dicionario.length} verbetes locais`);
       }
     }
 
@@ -1703,6 +1710,7 @@ function descartarVersaoAtual(){
   toast("Versão ocultada da lista.");
 }
 
+/* ---------- FOTO DO PERSONAGEM ---------- */
 async function carregarImagemPersonagem(event){
   const file = event.target.files[0];
   event.target.value = "";
@@ -1716,15 +1724,20 @@ async function carregarImagemPersonagem(event){
     const base64 = dataUrl.split(",")[1];
     const caminho = `assets/${characterSelecionadoId}.jpg`;
     
+    // Verifica se já existe para obter o SHA
     const existente = await ghLer(caminho).catch(()=>null);
+    
+    // Upload da imagem
     await ghGravarBase64(caminho, base64, `Foto ${characterSelecionadoId}`, existente?.sha);
     
+    // Atualiza a URL no personagem
     const { repo } = cfg();
     const p = projetoLivro.personagens.find(x=>x.id===characterSelecionadoId);
     if (!p) return;
     p.imagemUrl = `https://raw.githubusercontent.com/${repo}/main/${caminho}?v=${agora()}`;
     marcarProjetoAlterado();
     
+    // Atualiza a tela
     selecionarPersonagem(characterSelecionadoId);
     toast("📷 Foto enviada ao GitHub!");
   }catch(e){ 
@@ -1752,6 +1765,7 @@ function redimensionar(file, maxLado, qualidade){
   });
 }
 
+/* ---------- FORMATAÇÃO / CONTADOR ---------- */
 function formatar(cmd){
   $("editorContent").focus();
   document.execCommand(cmd, false, null);
@@ -1775,6 +1789,7 @@ function atualizarContador(){
   $("wordCount").textContent = `PALAVRAS: ${texto ? texto.split(/\s+/).length : 0}`;
 }
 
+/* ---------- SEGURANÇA ---------- */
 window.addEventListener("beforeunload", e=>{
   salvarCapituloAtualNaMemoria();
   if (histPendente || dicPendente){
